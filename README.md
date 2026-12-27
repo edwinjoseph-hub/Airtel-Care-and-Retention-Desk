@@ -51,7 +51,7 @@ If you run it again, you get the same results. Only the timings change: `seconds
 
 Four extra files are not in the brief. They hold numbers used in the answers below: `chart_findings.csv` (C-3), `imbalance_net_value.csv` (D-3), `threshold_doubled_cost.csv` (D-4) and `retrieval_replies.csv` (E-2).
 
-\---
+---
 
 ## Part A: collect and clean the data
 
@@ -71,8 +71,8 @@ So a wrong choice would add an error of about INR 137 to INR 144 for each custom
 
 |Query|SQLite (seconds)|pandas (seconds)|DuckDB (seconds)|
 |-|-|-|-|
-|q07|0.005671|0.004684|0.006149|
-|q08|0.015675|0.031632|0.007660|
+|q07|0.008443|0.005315|0.006334|
+|q08|0.028635|0.065992|0.008866|
 
 For a nightly job on 100 million rows, the choice is **DuckDB**. On q08 it was about twice as fast as SQLite and four times as fast as pandas. On q07, pandas was slightly faster.
 
@@ -235,14 +235,14 @@ The choice is **urgent first, then high risk**. The share of leavers on this lis
 
 The simple list is better when everyone must be served in order. Examples are a legal time limit or a big network outage. The numbers are in `queue_evaluation.json`.
 
-\---
+---
 
 ## Trade-off ledger
 
 |Answer|Alternatives compared|Measured numbers and file|Choice|What it costs|
 |-|-|-|-|-|
 |A-2|Plan median, overall mean, overall median|Average error INR 50.25, 194.38, 187.15 (`imputation_experiment.csv`)|Plan median|Needs a valid plan with enough customers|
-|B-1|SQLite, pandas, DuckDB|q08: 0.015675 s, 0.031632 s, 0.007660 s (`engine_comparison.csv`)|DuckDB|One more tool; the test tables were small|
+|B-1|SQLite, pandas, DuckDB|q08: 0.028635 s, 0.065992 s, 0.008866 s (`engine_comparison.csv`)|DuckDB|One more tool; the test tables were small|
 |C-2|40 or 160 tickets per study|Power 0.26 or 0.8915; Type I error 0.0685 or 0.0555 (`error_rates.csv`)|160|120 more tickets to check per study|
 |C-4|IQR 1.0, 1.5, 3.0 and z-score 3|254, 160, 34 and 64 tickets (`outliers.csv`)|IQR 1.5|126 more reviews than IQR 3.0|
 |D-2|`lr`, `gb_lr0.1`, `rf_100`|CV AUC 0.878, 0.870, 0.851 (`model_comparison.csv`)|`lr`|Can miss patterns where two things matter only together|

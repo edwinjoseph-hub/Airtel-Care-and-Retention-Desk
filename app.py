@@ -23,7 +23,14 @@ if "history" not in st.session_state:
     st.session_state.history = []
 
 question = st.text_input("Ask the care desk", key="question")
-if st.button("Ask", key="ask"):
+def clear_question():
+    """Empty the question box. The history stays."""
+    st.session_state.question = ""
+
+
+ask_col, clear_col, _ = st.columns([1, 1, 6])
+clear_col.button("Clear", key="clear", on_click=clear_question)
+if ask_col.button("Ask", key="ask"):
     decision = guard(question)
     if decision != "allow":
         outcome = "Blocked: " + decision
